@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12th Batch Party 2026–27 | Queens Hub, Jaipur</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141822;
+      --card-2: #1b2030;
+      --text: #f4f6fb;
+      --muted: #a4aec2;
+      --accent: #ff5c35;
+      --accent-2: #ffb347;
+      --ok: #22c55e;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f172b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,92,53,0.18), rgba(255,179,71,0.12));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,179,71,0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(255,179,71,0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(28px, 4vw, 42px); }
+    .meta { color: var(--muted); font-size: 15px; }
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      background: var(--accent);
+      color: #fff;
+    }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+    input, select {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .upi-box {
+      background: var(--card-2);
+      border: 1px dashed rgba(255,179,71,0.5);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .upi-id { font-size: 17px; font-weight: 700; color: var(--accent-2); word-break: break-all; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .status { margin-top: 10px; font-size: 14px; color: var(--ok); min-height: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .hidden { display: none; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">2026–27 EDITION</span>
+      <h1>Class 12th Batch Party</h1>
+      <div class="meta">
+        Date: <strong>January 4, 2027</strong> &nbsp;|&nbsp;
+        Venue: <strong>Queens Hub, Malviya Nagar, Jaipur</strong>
+      </div>
+
+      <div class="audio-bar">
+        <button id="toggleAudio" type="button">Play Desi Boyz</button>
+        <span id="audioStatus" class="meta">Track: Desi Boyz Title Song (Loop from 0:00)</span>
+        <audio id="bgAudio" loop preload="metadata">
+          <source src="./Desi%20Boyz%20Title%20Song%20Akshay%20Kumar,%20John%20Abraham%20Pritam.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Pass &amp; Registration</h2>
+        <form id="regForm">
+          <label>Full Name
+            <input type="text" id="name" required placeholder="Enter your full name" />
+          </label>
+          <label>Phone / WhatsApp
+            <input type="tel" id="phone" required placeholder="10-digit number" />
+          </label>
+          <label>Category
+            <select id="category">
+              <option value="Class 12th|1100">Class 12th — ₹1,100</option>
+              <option value="Outsider|1300">Outsider — ₹1,300</option>
+            </select>
+          </label>
+          <label>Payment Screenshot
+            <input type="file" id="screenshot" accept="image/*" required />
+          </label>
+          <div class="row-actions">
+            <button type="submit">Submit Registration</button>
+          </div>
+          <div id="formStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Dynamic UPI Payment</h2>
+        <div class="upi-box">
+          <div>Payee: <strong>Sachin Chothwani</strong></div>
+          <div class="upi-id" id="upiId">sachin.chothwani@ptaxis</div>
+          <div class="meta">Amount: <strong id="amountText">₹1,100</strong></div>
+          <div class="row-actions">
+            <a id="upiLink" href="upi://pay?pa=sachin.chothwani@ptaxis&pn=Sachin%20Chothwani&am=1100&cu=INR">
+              <button type="button">Pay via UPI App</button>
+            </a>
+            <button type="button" class="secondary" id="copyUpi">Copy UPI ID</button>
+          </div>
+        </div>
+        <p class="note">
+          Payment ke baad screenshot upload karke form submit karein. Local browser storage mein entries save hoti hain (organizer dashboard ke liye).
+        </p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>Organizer Dashboard</h2>
+      <div class="row-actions">
+        <button type="button" class="secondary" id="toggleDash">Show / Hide Entries</button>
+        <button type="button" class="secondary" id="exportCsv">Export CSV</button>
+        <button type="button" class="secondary" id="clearAll">Clear Local Data</button>
+      </div>
+      <div id="dashWrap" class="hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Screenshot</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const UPI_ID = "sachin.chothwani@ptaxis";
+    const PAYEE = "Sachin Chothwani";
+    const STORAGE_KEY = "batchparty_2026_27_entries";
+
+    const categoryEl = document.getElementById("category");
+    const amountText = document.getElementById("amountText");
+    const upiLink = document.getElementById("upiLink");
+    const copyUpi = document.getElementById("copyUpi");
+    const regForm = document.getElementById("regForm");
+    const formStatus = document.getElementById("formStatus");
+    const dashWrap = document.getElementById("dashWrap");
+    const entriesBody = document.getElementById("entriesBody");
+    const toggleDash = document.getElementById("toggleDash");
+    const exportCsv = document.getElementById("exportCsv");
+    const clearAll = document.getElementById("clearAll");
+
+    const audio = document.getElementById("bgAudio");
+    const toggleAudio = document.getElementById("toggleAudio");
+    const audioStatus = document.getElementById("audioStatus");
+
+    function updateUpi() {
+      const [, amt] = categoryEl.value.split("|");
+      amountText.textContent = "₹" + Number(amt).toLocaleString("en-IN");
+      upiLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE)}&am=${amt}&cu=INR`;
+    }
+    categoryEl.addEventListener("change", updateUpi);
+    updateUpi();
+
+    copyUpi.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(UPI_ID);
+        formStatus.textContent = "UPI ID copied: " + UPI_ID;
+      } catch {
+        formStatus.textContent = "UPI ID: " + UPI_ID;
+      }
+    });
+
+    toggleAudio.addEventListener("click", async () => {
+      if (audio.paused) {
+        audio.currentTime = 0;
+        try {
+          await audio.play();
+          toggleAudio.textContent = "Pause Desi Boyz";
+          audioStatus.textContent = "Playing (looped from 0:00)";
+        } catch {
+          audioStatus.textContent = "Audio file check karein ya dobara Play dabayein.";
+        }
+      } else {
+        audio.pause();
+        toggleAudio.textContent = "Play Desi Boyz";
+        audioStatus.textContent = "Paused";
+      }
+    });
+
+    function getEntries() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderEntries() {
+      const rows = getEntries();
+      entriesBody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.name}</td>
+          <td>${r.phone}</td>
+          <td>${r.category}</td>
+          <td>₹${r.amount}</td>
+          <td>${r.screenshotName}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">No entries yet.</td></tr>`;
+    }
+
+    regForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const [cat, amt] = categoryEl.value.split("|");
+      const file = document.getElementById("screenshot").files[0];
+      const entry = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        category: cat,
+        amount: amt,
+        screenshotName: file ? file.name : "N/A",
+        time: new Date().toISOString()
+      };
+      const rows = getEntries();
+      rows.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      formStatus.textContent = "Registration saved locally!";
+      regForm.reset();
+      updateUpi();
+      renderEntries();
+    });
+
+    toggleDash.addEventListener("click", () => {
+      dashWrap.classList.toggle("hidden
