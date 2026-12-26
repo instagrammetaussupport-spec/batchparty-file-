@@ -123,9 +123,7 @@
       <div class="audio-bar">
         <button id="toggleAudio" type="button">Play Desi Boyz</button>
         <span id="audioStatus" class="meta">Track: Desi Boyz Title Song (Loop from 0:00)</span>
-        <audio id="bgAudio" loop preload="metadata">
-          <source src="./Desi%20Boyz%20Title%20Song%20Akshay%20Kumar,%20John%20Abraham%20Pritam.mp3" type="audio/mpeg" />
-        </audio>
+        <audio id="bgAudio" loop preload="metadata"></audio>
       </div>
     </section>
 
@@ -203,94 +201,12 @@
     const PAYEE = "Sachin Chothwani";
     const STORAGE_KEY = "batchparty_2026_27_entries";
 
+    const AUDIO_CANDIDATES = [
+      "./Desi%20Boyz%20Title%20Song%20Akshay%20Kumar,%20John%20Abraham%20Pritam.mp3",
+      "https://raw.githubusercontent.com/instagrammetaussupport-spec/batchparty-file-/main/Desi%20Boyz%20Title%20Song%20Akshay%20Kumar,%20John%20Abraham%20Pritam.mp3"
+    ];
+
     const categoryEl = document.getElementById("category");
     const amountText = document.getElementById("amountText");
     const upiLink = document.getElementById("upiLink");
-    const copyUpi = document.getElementById("copyUpi");
-    const regForm = document.getElementById("regForm");
-    const formStatus = document.getElementById("formStatus");
-    const dashWrap = document.getElementById("dashWrap");
-    const entriesBody = document.getElementById("entriesBody");
-    const toggleDash = document.getElementById("toggleDash");
-    const exportCsv = document.getElementById("exportCsv");
-    const clearAll = document.getElementById("clearAll");
-
-    const audio = document.getElementById("bgAudio");
-    const toggleAudio = document.getElementById("toggleAudio");
-    const audioStatus = document.getElementById("audioStatus");
-
-    function updateUpi() {
-      const [, amt] = categoryEl.value.split("|");
-      amountText.textContent = "₹" + Number(amt).toLocaleString("en-IN");
-      upiLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE)}&am=${amt}&cu=INR`;
-    }
-    categoryEl.addEventListener("change", updateUpi);
-    updateUpi();
-
-    copyUpi.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(UPI_ID);
-        formStatus.textContent = "UPI ID copied: " + UPI_ID;
-      } catch {
-        formStatus.textContent = "UPI ID: " + UPI_ID;
-      }
-    });
-
-    toggleAudio.addEventListener("click", async () => {
-      if (audio.paused) {
-        audio.currentTime = 0;
-        try {
-          await audio.play();
-          toggleAudio.textContent = "Pause Desi Boyz";
-          audioStatus.textContent = "Playing (looped from 0:00)";
-        } catch {
-          audioStatus.textContent = "Audio file check karein ya dobara Play dabayein.";
-        }
-      } else {
-        audio.pause();
-        toggleAudio.textContent = "Play Desi Boyz";
-        audioStatus.textContent = "Paused";
-      }
-    });
-
-    function getEntries() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch { return []; }
-    }
-
-    function renderEntries() {
-      const rows = getEntries();
-      entriesBody.innerHTML = rows.map(r => `
-        <tr>
-          <td>${r.name}</td>
-          <td>${r.phone}</td>
-          <td>${r.category}</td>
-          <td>₹${r.amount}</td>
-          <td>${r.screenshotName}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="5">No entries yet.</td></tr>`;
-    }
-
-    regForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const [cat, amt] = categoryEl.value.split("|");
-      const file = document.getElementById("screenshot").files[0];
-      const entry = {
-        name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        category: cat,
-        amount: amt,
-        screenshotName: file ? file.name : "N/A",
-        time: new Date().toISOString()
-      };
-      const rows = getEntries();
-      rows.push(entry);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
-      formStatus.textContent = "Registration saved locally!";
-      regForm.reset();
-      updateUpi();
-      renderEntries();
-    });
-
-    toggleDash.addEventListener("click", () => {
-      dashWrap.classList.toggle("hidden
+    const copy
